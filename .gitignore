@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+data/raw/*.csv
+!data/raw/.gitkeep
+*.log
+.DS_Store
+.vscode/
+.idea/
