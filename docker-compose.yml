@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: retail-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-retail_dw}
+      POSTGRES_USER: ${POSTGRES_USER:-retail_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-retail_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - retail_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-retail_user} -d ${POSTGRES_DB:-retail_dw}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  retail_pgdata:
